@@ -22,7 +22,7 @@ python cache_report.py examples/chat-hit.json examples/messages-write.json examp
 
 1. In your API client, make two non-streaming requests with the same model and static prompt prefix. Keep the changing user message after that prefix and send the second request within the model's cache lifetime.
 2. Save both successful JSON response bodies in a local `captures/` directory. Keep real responses out of version control.
-3. Run `python cache_report.py captures/first.json captures/second.json`. Compare cache reads, cache writes, and the final charged cost in the [Hostlinku Console](https://console.hostlinku.com/).
+3. Run `python cache_report.py captures/first.json captures/second.json`. Compare cache reads, cache writes, and the final charged cost in the [Hostlinku Console](https://console.hostlinku.cloud/).
 
 The reporter makes no network calls. Requests you send separately may incur normal usage charges. Model and route support, minimum prefix length, and expiry determine whether a hit can occur. For Chat Completions, cache reads are included within the reported prompt token count.
 
